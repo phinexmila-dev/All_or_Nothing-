@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>大起大落 · 莉皇救济</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f2b1d 0%, #070e08 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 64px 64px 48px 48px;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,215,0,0.3);
+            overflow: hidden;
+            border: 1px solid rgba(255,200,100,0.4);
+            transition: all 0.2s;
+        }
+
+        .page {
+            padding: 24px 20px 32px;
+            transition: 0.2s;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd966, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 32px;
+            letter-spacing: 3px;
+        }
+
+        .gold-text {
+            color: #ffd966;
+            font-weight: bold;
+            text-shadow: 0 0 3px #b45f1b;
+        }
+
+        .card {
+            background: rgba(30, 25, 18, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 36px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            border: 1px solid #ffcd7e40;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 8px 0;
+            border-radius: 60px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        input {
+            background-color: #2a241a;
+            border: 1px solid #d4a373;
+            color: #ffffff;
+        }
+
+        input:focus {
+            border-color: #ffb347;
+            background: #3e3322;
+            box-shadow: 0 0 0 3px rgba(255,180,71,0.4);
+            color: #ffffff;
+        }
+
+        button {
+            background: radial-gradient(circle at 30% 10%, #ffb347, #dd8822);
+            color: #1f1b10;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #7a3e0c;
+            transform: translateY(-2px);
+            transition: 0.07s linear;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #7a3e0c;
+        }
+
+        .btn-secondary {
+            background: radial-gradient(circle at 30% 10%, #3a6b47, #1e462e);
+            box-shadow: 0 6px 0 #0a2b1a;
+            color: #f9eec1;
+        }
+
+        .btn-danger {
+            background: radial-gradient(circle at 30% 10%, #b5452c, #832a15);
+            box-shadow: 0 6px 0 #521e0e;
+            color: #ffefcf;
+        }
+
+        .btn-sign {
+            background: radial-gradient(circle at 30% 10%, #2e8b57, #1e6b3e);
+            box-shadow: 0 6px 0 #0a3b1a;
+            color: #ffffff;
+        }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #000000aa;
+            padding: 12px 20px;
+            border-radius: 60px;
+            color: #ffffff;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            border: 1px solid #ffb34760;
+        }
+
+        .lottery-wheel {
+            background: radial-gradient(circle at 30% 20%, #ffd966, #c2811a);
+            border-radius: 50%;
+            width: 210px;
+            height: 210px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.5), inset 0 1px 5px rgba(255,245,180,0.8);
+            transition: 0.08s linear;
+            position: relative;
+        }
+
+        .lottery-wheel:active {
+            transform: scale(0.96);
+        }
+
+        .wheel-inner {
+            background: #1f1b10e0;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 28px;
+            color: #ffcd7e;
+            box-shadow: inset 0 0 0 4px #ffb347, 0 0 0 5px #ac6f2c;
+            backdrop-filter: blur(4px);
+        }
+
+        .risk-badge {
+            font-size: 12px;
+            background: #b33b2c;
+            border-radius: 60px;
+            padding: 2px 12px;
+            display: inline-block;
+            margin-top: 6px;
+            color: #ffffff;
+        }
+
+        .amount-input {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .amount-input input {
+            flex: 2;
+            margin: 0;
+            background: #000000aa;
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .amount-input button {
+            flex: 1;
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .record {
+            max-height: 210px;
+            overflow-y: auto;
+            font-size: 13px;
+            background: #0f0d09cc;
+            border-radius: 28px;
+            padding: 12px;
+            font-family: monospace;
+        }
+
+        .record p {
+            margin: 8px 0;
+            padding: 5px;
+            border-bottom: 1px dashed #e0b05e50;
+            color: #ffffff;
+        }
+
+        .shop-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #252017b3;
+            border-radius: 48px;
+            padding: 8px 18px;
+            margin: 12px 0;
+            color: #ffffff;
+        }
+
+        .code-display {
+            background: #030201dd;
+            color: #f7d44a;
+            font-family: monospace;
+            word-break: break-all;
+            border-radius: 20px;
+            padding: 14px;
+            font-size: 12px;
+            margin-top: 12px;
+            border-left: 4px solid #ffaa33;
+        }
+
+        .alert-msg {
+            background: #dc7a2c;
+            color: #2b1f0c;
+            font-weight: bold;
+            border-radius: 28px;
+            padding: 10px 16px;
+            text-align: center;
+            margin: 10px 0;
+            font-size: 15px;
+            animation: fadeOut 2s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1);}
+            70% { opacity: 1;}
+            100% { opacity: 0; display: none;}
+        }
+
+        .big-win {
+            background: #ffb347;
+            color: #2c1b0c;
+            text-shadow: 0 0 2px gold;
+        }
+
+        .bankrupt-notice {
+            background: #6b1f0e;
+            color: #ffc89c;
+            border-radius: 30px;
+            padding: 12px;
+            text-align: center;
+            margin: 15px 0;
+            border: 1px solid #ff8c5a;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: #ffffff;
+            margin-top: 15px;
+            opacity: 0.7;
+        }
+        button:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+        .cool-link {
+            background: none;
+            box-shadow: none;
+            text-decoration: underline;
+            color: #ffbc6e;
+        }
+        label, span, div, h3 {
+            color: #ffffff;
+        }
+        input::placeholder {
+            color: #bbaa88;
+        }
+        .admin-badge {
+            background: #ffaa33;
+            color: #2c1e0a;
+            border-radius: 30px;
+            padding: 2px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .tab-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            flex: 1;
+            background: #2a241a;
+            color: #ffcd94;
+            box-shadow: none;
+            transform: none;
+            margin: 0;
+        }
+        .tab-btn.active {
+            background: radial-gradient(circle at 30% 10%, #ffb347, #dd8822);
+            color: #1f1b10;
+            box-shadow: 0 4px 0 #7a3e0c;
+        }
+        .purchase-record-item {
+            background: #1f1b10b3;
+            border-radius: 24px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ffb347;
+        }
+        .purchase-time {
+            font-size: 11px;
+            color: #ffcf8a;
+            margin-bottom: 6px;
+        }
+        .purchase-detail {
+            font-size: 13px;
+            word-break: break-all;
+        }
+        .back-btn {
+            background: #3a6b47;
+            margin-top: 10px;
+        }
+        .sign-card {
+            background: linear-gradient(135deg, #2a5f3a, #1a3f2a);
+            border: 1px solid #ffd966;
+        }
+        .sign-btn {
+            background: radial-gradient(circle at 30% 10%, #ffd966, #ffaa33);
+            color: #1f1b10;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <!-- 登录/注册 -->
+    <div id="authPage" class="page">
+        <h2>⚡ 大起大落 ⚡</h2>
+        <div class="card">
+            <h3 style="margin:0 0 12px 0; text-align:center; color:#ffd58c;">🎰 暴富轮盘</h3>
+            <div style="display:flex; gap:12px; margin-bottom:8px;">
+                <button id="showLoginBtn" style="background:#c07d2e;">登录</button>
+                <button id="showRegisterBtn" class="btn-secondary">注册新账户</button>
+            </div>
+            <div id="loginForm">
+                <input type="text" id="loginUsername" placeholder="用户名" autocomplete="off">
+                <input type="password" id="loginPassword" placeholder="密码">
+                <button id="doLoginBtn">🎲 孤注一掷登录 🎲</button>
+            </div>
+            <div id="registerForm" class="hidden">
+                <input type="text" id="regUsername" placeholder="用户名">
+                <input type="text" id="regCode" placeholder="注册码">
+                <input type="password" id="regPassword" placeholder="自定义密码">
+                <div style="font-size:12px; color:#ffb76e; text-align:center; margin:4px 0;">📢 注册码可向管理员获取</div>
+                <button id="doRegisterBtn">✨ 注册并闯入 ✨</button>
+            </div>
+        </div>
+        <footer>⚠️ 低概率高波动 | 每日10次 | 破产可向莉皇求助</footer>
+    </div>
+
+    <!-- 主抽奖界面 -->
+    <div id="mainPage" class="page hidden">
+        <div class="info-bar">
+            <span>🎲 <span id="userNameDisplay">--</span><span id="adminBadge" class="admin-badge hidden">ADMIN</span></span>
+            <span>💰 <span id="userMoney">0</span> 币</span>
+            <span>🎟️ 剩余: <span id="remainChances">0</span> / 10</span>
+        </div>
+
+        <!-- 破产保护状态提示 -->
+        <div id="bankruptBanner" class="bankrupt-notice hidden">
+            🕊️ 莉皇庇护中 🕊️<br> 剩余冷却时间: <span id="cooldownTimer">--</span> 小时内不可抽奖
+        </div>
+
+        <!-- 签到卡片 -->
+        <div class="card sign-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 20px;">📅 每日签到</span>
+                    <div style="font-size: 12px; color: #ffcf8a; margin-top: 4px;">每天可领取2000金币救济金</div>
+                </div>
+                <button id="signBtn" class="btn-sign" style="width: auto; padding: 10px 24px;">✨ 签到 ✨</button>
+            </div>
+            <div id="signStatus" style="font-size: 12px; margin-top: 10px; color: #ffaa66;"></div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+            <div class="lottery-wheel" id="wheelClick">
+                <div class="wheel-inner">
+                    🎲<br>大起大落
+                </div>
+            </div>
+            <div class="amount-input">
+                <input type="number" id="betAmount" value="200" step="50" placeholder="下注额度">
+                <button id="doSpinBtn">放手一搏！</button>
+            </div>
+            <div style="font-size:12px; margin-top:8px; color:#ffcf8a;">⚡ 每次抽奖可能暴富或深渊 | 中奖率仅40% 但奖金波动极大 ⚡</div>
+            <div class="risk-badge">📉 低概率·高刺激 📈</div>
+        </div>
+        
+        <!-- 破产救济按钮 -->
+        <div id="bankruptActionArea" class="card" style="background:#231d12b3;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span>💔 破产了呜呜呜 💔</span>
+                <button id="applyBankruptBtn" class="btn-danger" style="width: auto; padding: 8px 20px;">向莉皇申请破产</button>
+            </div>
+            <div style="font-size:12px; color:#e6be8a;">若金币为负数，可申请获得1000币，但48小时内无法抽奖。</div>
+        </div>
+        
+        <!-- Tab 切换 -->
+        <div class="tab-buttons">
+            <button id="tabRecordBtn" class="tab-btn active">📜 抽奖记录</button>
+            <button id="tabPurchaseBtn" class="tab-btn">🛒 购买记录</button>
+        </div>
+        
+        <!-- 抽奖记录区域 -->
+        <div id="historyPanel" class="card">
+            <div style="font-weight:bold; color:#ffd58c;">📜 癫狂记录</div>
+            <div id="historyLog" class="record">
+                <p>💀 大起大落，心惊肉跳 💀</p>
+            </div>
+        </div>
+        
+        <!-- 购买记录区域 (初始隐藏) -->
+        <div id="purchasePanel" class="card hidden">
+            <div style="font-weight:bold; color:#ffd58c;">🛒 购买历史</div>
+            <div id="purchaseLog" class="record">
+                <p>暂无购买记录，去商城支持一下YD吧~</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin:0 0 10px 0; color:#ffcd94;">🏪 莉皇的款待</h3>
+            <div class="shop-item">
+                <span>🍋 “请YD喝柠檬茶” (10000币)</span>
+                <button id="buyLemonTeaBtn" style="width:auto; padding:8px 20px;">购买</button>
+            </div>
+            <div class="shop-item">
+                <span>🍣 “请YD吃寿司” (20000币)</span>
+                <button id="buySushiBtn" style="width:auto; padding:8px 20px;">购买</button>
+            </div>
+            <div id="shopFeedbackArea" class="code-display hidden"></div>
+            <div style="font-size:11px; color:#bd9a60;">✨ 购买后获得加密兑换码，可用于神秘兑换 ✨</div>
+        </div>
+        <button id="logoutBtn" class="btn-secondary" style="margin-top: 8px;">🚪 逃离赌桌</button>
+    </div>
+</div>
+
+<script>
+    // -------- 存储KEY ----------
+    const STORAGE_USERS = "lottery_extreme_users_v6";
+    const STORAGE_SESSION = "lottery_extreme_session_v6";
+    
+    const ADMIN_USERNAME = "admin4041";
+    const ADMIN_PASSWORD = "admin4041";
+
+    // 加密函数
+    function generateExchangeCodeWithSalt(saltValue) {
+        const now = new Date();
+        const Y = now.getFullYear();
+        const M = String(now.getMonth() + 1).padStart(2, '0');
+        const D = String(now.getDate()).padStart(2, '0');
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        const timeStr = `${Y}${M}${D}${hh}${mm}${ss}`;
+        const raw = timeStr + saltValue + "HagenCryptoKey";
+        let hashHex = "";
+        for (let i = 0; i < raw.length; i++) {
+            let code = raw.charCodeAt(i);
+            code = ((code << 2) | (code >>> 6)) ^ 0x5A;
+            hashHex += (code & 0xFF).toString(16).padStart(2, '0');
+        }
+        const hagenTag = "H4G3N";
+        return `${timeStr}-${saltValue}-${hashHex.substring(0, 24)}${hagenTag}`.toUpperCase();
+    }
+    
+    function generateExchangeCodeStandard() { return generateExchangeCodeWithSalt("4041"); }
+    function generateExchangeCodeAlternate() { return generateExchangeCodeWithSalt("404out"); }
+    function generateTwoDistinctCodes() { return [generateExchangeCodeStandard(), generateExchangeCodeAlternate()]; }
+
+    // 大起大落概率引擎
+    function extremeLotteryResult(betAmount) {
+        const isWin = Math.random() < 0.4;
+        if (isWin) {
+            let multiplier = 0.9 + Math.random() * 3.9;
+            if (Math.random() < 0.12) {
+                multiplier *= 2.2;
+                multiplier = Math.min(multiplier, 9.5);
+            }
+            const winAmount = Math.floor(betAmount * multiplier);
+            return { type: "WIN", delta: winAmount, msg: `🎉✨ 大爆发！ +${winAmount} 币 ✨🎉` };
+        } else {
+            let lossMulti = 0.7 + Math.random() * 1.2;
+            if (Math.random() < 0.15) {
+                lossMulti = 1.8 + Math.random() * 1.2;
+                lossMulti = Math.min(lossMulti, 3.0);
+            }
+            let lossAmount = Math.floor(betAmount * lossMulti);
+            return { type: "LOSS", delta: -lossAmount, msg: `💔💀 巨亏！ -${lossAmount} 币 💀💔` };
+        }
+    }
+
+    function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    }
+
+    // 购买记录条目
+    class PurchaseRecord {
+        constructor(itemName, cost, codes, timestamp) {
+            this.itemName = itemName;
+            this.cost = cost;
+            this.codes = codes;
+            this.timestamp = timestamp;
+        }
+    }
+
+    class UserData {
+        constructor(username, password, regCode, isAdmin = false) {
+            this.username = username;
+            this.password = password;
+            this.regCode = regCode;
+            this.money = isAdmin ? 999999999 : 2000;
+            this.lastResetDate = getTodayStr();
+            this.todayUsedChances = 0;
+            this.history = [];
+            this.bankruptUntil = null;
+            this.isAdmin = isAdmin;
+            this.purchaseHistory = [];
+            // 签到相关
+            this.lastSignDate = null;      // 上次签到日期
+            this.signedToday = false;       // 今日是否已签到
+        }
+    }
+
+    function getUsers() { const raw = localStorage.getItem(STORAGE_USERS); if (!raw) return {}; try { return JSON.parse(raw); } catch(e) { return {}; } }
+    function saveUsers(map) { localStorage.setItem(STORAGE_USERS, JSON.stringify(map)); }
+    function updateUserStorage(username, userObj) { const all = getUsers(); all[username] = userObj; saveUsers(all); }
+    function getSessionUser() { return localStorage.getItem(STORAGE_SESSION); }
+    function setSessionUser(name) { if (name) localStorage.setItem(STORAGE_SESSION, name); else localStorage.removeItem(STORAGE_SESSION); }
+    
+    function ensureAdminAccount() {
+        const users = getUsers();
+        if (!users[ADMIN_USERNAME]) {
+            const adminUser = new UserData(ADMIN_USERNAME, ADMIN_PASSWORD, "admin_super", true);
+            adminUser.isAdmin = true;
+            adminUser.money = 999999999;
+            users[ADMIN_USERNAME] = adminUser;
+            saveUsers(users);
+        } else {
+            if (!users[ADMIN_USERNAME].isAdmin) users[ADMIN_USERNAME].isAdmin = true;
+            users[ADMIN_USERNAME].money = 999999999;
+            saveUsers(users);
+        }
+    }
+    
+    function resetDaily(user) {
+        const today = getTodayStr();
+        if (user.lastResetDate !== today) {
+            user.lastResetDate = today;
+            if (!user.isAdmin) user.todayUsedChances = 0;
+            return true;
+        }
+        return false;
+    }
+    
+    // 检查并重置签到状态 (跨天重置)
+    function checkAndResetSignStatus(user) {
+        const today = getTodayStr();
+        if (user.lastSignDate !== today) {
+            user.lastSignDate = today;
+            user.signedToday = false;
+            return true;
+        }
+        return false;
+    }
+    
+    // 签到功能
+    function performSign(user) {
+        if (user.isAdmin) return { success: false, msg: "管理员无需签到，金币无限。" };
+        const today = getTodayStr();
+        if (user.signedToday) {
+            return { success: false, msg: "今天已经签过到了，明天再来吧！" };
+        }
+        // 签到奖励 2000 金币
+        user.money += 2000;
+        user.signedToday = true;
+        user.lastSignDate = today;
+        // 添加签到历史记录
+        const timeStr = new Date().toLocaleTimeString();
+        user.history.unshift({ msg: `${timeStr} 📅 每日签到 +2000 金币`, delta: 2000, time: Date.now() });
+        if (user.history.length > 25) user.history.pop();
+        saveCurrentUser(user);
+        return { success: true, msg: "签到成功！获得 2000 金币！" };
+    }
+
+    function loadCurrentUser() {
+        const name = getSessionUser();
+        if (!name) return null;
+        const all = getUsers();
+        let rawUser = all[name];
+        if (!rawUser) return null;
+        if (rawUser.isAdmin) rawUser.money = 999999999;
+        const user = new UserData(rawUser.username, rawUser.password, rawUser.regCode, rawUser.isAdmin);
+        user.money = rawUser.money;
+        user.lastResetDate = rawUser.lastResetDate;
+        user.todayUsedChances = rawUser.todayUsedChances;
+        user.history = rawUser.history || [];
+        user.bankruptUntil = rawUser.bankruptUntil || null;
+        user.isAdmin = rawUser.isAdmin || false;
+        user.purchaseHistory = rawUser.purchaseHistory || [];
+        user.lastSignDate = rawUser.lastSignDate || null;
+        user.signedToday = rawUser.signedToday || false;
+        if (!user.isAdmin) resetDaily(user);
+        else user.todayUsedChances = 0;
+        // 检查并重置签到状态
+        checkAndResetSignStatus(user);
+        updateUserStorage(user.username, user);
+        return user;
+    }
+    function saveCurrentUser(user) { 
+        if (user.isAdmin) user.money = 999999999;
+        updateUserStorage(user.username, user); 
+    }
+
+    function isBankruptProtected(user) {
+        if (user.isAdmin) return false;
+        if (!user.bankruptUntil) return false;
+        return Date.now() < user.bankruptUntil;
+    }
+
+    function applyBankrupt(user) {
+        if (user.isAdmin) return { success: false, msg: "管理员无需破产救济。" };
+        if (user.money >= 0) return { success: false, msg: "金币为正数，不可申请破产救济。" };
+        if (isBankruptProtected(user)) return { success: false, msg: "已在莉皇庇护期内，无法再次申请。" };
+        user.money = 1000;
+        const cooldownMs = 48 * 60 * 60 * 1000;
+        user.bankruptUntil = Date.now() + cooldownMs;
+        const timeStr = new Date().toLocaleTimeString();
+        user.history.unshift({ msg: `${timeStr} 🙏 向莉皇申请破产，获得1000救济金，48小时内不可抽奖 🙏`, delta: 1000, time: Date.now() });
+        if (user.history.length > 25) user.history.pop();
+        saveCurrentUser(user);
+        return { success: true, msg: "莉皇赐予你1000币，但48小时内不可赌博。" };
+    }
+
+    function performExtremeSpin(user, betAmount) {
+        if (!user.isAdmin && isBankruptProtected(user)) return { success: false, msg: "莉皇庇护期内，禁止赌博。" };
+        if (betAmount <= 0) return { success: false, msg: "下注金额必须大于0" };
+        if (!user.isAdmin && user.todayUsedChances >= 10) return { success: false, msg: "今日10次机会已用完！" };
+        if (user.money < betAmount && !user.isAdmin) return { success: false, msg: `资金不足！需要 ${betAmount} 币` };
+        
+        const outcome = extremeLotteryResult(betAmount);
+        const delta = outcome.delta;
+        let finalMsg = outcome.msg;
+        user.money += delta;
+        if (user.isAdmin) user.money = 999999999;
+        if (!user.isAdmin) user.todayUsedChances++;
+        
+        const timestamp = new Date().toLocaleTimeString();
+        const historyEntry = { msg: `${timestamp} 下注${betAmount} → ${finalMsg} 余额:${Math.floor(user.money)}`, delta: delta, time: Date.now() };
+        user.history.unshift(historyEntry);
+        if (user.history.length > 25) user.history.pop();
+        saveCurrentUser(user);
+        return { success: true, msg: finalMsg, delta: delta, newMoney: user.money, remain: user.isAdmin ? 999 : (10 - user.todayUsedChances) };
+    }
+
+    function addPurchaseRecord(user, itemName, cost, codes) {
+        const record = new PurchaseRecord(itemName, cost, codes, Date.now());
+        user.purchaseHistory.unshift(record);
+        if (user.purchaseHistory.length > 30) user.purchaseHistory.pop();
+    }
+
+    function buyLemonTea(user) {
+        const cost = 10000;
+        if (user.isAdmin || user.money >= cost) {
+            if (!user.isAdmin) user.money -= cost;
+            const code = generateExchangeCodeStandard();
+            addPurchaseRecord(user, "柠檬茶", cost, [code]);
+            saveCurrentUser(user);
+            return { success: true, code: code, display: "YD很高兴，送你一个兑换码😼" };
+        } else {
+            return { success: false, message: `金币不足10000，当前${user.money}币` };
+        }
+    }
+    
+    function buySushi(user) {
+        const cost = 20000;
+        if (user.isAdmin || user.money >= cost) {
+            if (!user.isAdmin) user.money -= cost;
+            const codes = generateTwoDistinctCodes();
+            addPurchaseRecord(user, "寿司", cost, codes);
+            saveCurrentUser(user);
+            return { success: true, codes: codes, display: "YD非常高兴，送你两个兑换码😽" };
+        } else {
+            return { success: false, message: `金币不足20000，当前${user.money}币` };
+        }
+    }
+
+    let currentUser = null;
+    let countdownInterval = null;
+    let currentTab = "history";
+
+    function renderPurchaseHistory() {
+        const container = document.getElementById("purchaseLog");
+        if (!currentUser || !currentUser.purchaseHistory || currentUser.purchaseHistory.length === 0) {
+            container.innerHTML = "<p>暂无购买记录，去商城支持一下YD吧~</p>";
+            return;
+        }
+        let html = "";
+        for (let rec of currentUser.purchaseHistory) {
+            const date = new Date(rec.timestamp);
+            const timeStr = `${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()} ${date.getHours().toString().padStart(2,'0')}:${date.getMinutes().toString().padStart(2,'0')}:${date.getSeconds().toString().padStart(2,'0')}`;
+            let codesDisplay = "";
+            if (rec.codes.length === 1) {
+                codesDisplay = `<div>🎫 兑换码: <span style="word-break:break-all;">${rec.codes[0]}</span></div>`;
+            } else {
+                codesDisplay = `<div>🎫 兑换码1 (salt:4041): <span style="word-break:break-all;">${rec.codes[0]}</span></div>
+                                <div>🎫 兑换码2 (salt:404out): <span style="word-break:break-all;">${rec.codes[1]}</span></div>`;
+            }
+            html += `<div class="purchase-record-item">
+                        <div class="purchase-time">🕐 ${timeStr}</div>
+                        <div class="purchase-detail">🍹 购买：${rec.itemName} | 花费 ${rec.cost} 币</div>
+                        <div class="purchase-detail">${codesDisplay}</div>
+                    </div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    function updateSignStatusUI() {
+        const signStatusDiv = document.getElementById("signStatus");
+        if (!currentUser) return;
+        if (currentUser.isAdmin) {
+            signStatusDiv.innerHTML = "👑 管理员无需签到，金币无限 👑";
+            return;
+        }
+        if (currentUser.signedToday) {
+            signStatusDiv.innerHTML = "✅ 今日已签到，获得 2000 金币。明天再来吧！";
+        } else {
+            signStatusDiv.innerHTML = "⭐ 点击签到，领取 2000 金币 ⭐";
+        }
+    }
+
+    function refreshUI() {
+        if (!currentUser) return;
+        document.getElementById("userNameDisplay").innerText = currentUser.username;
+        document.getElementById("userMoney").innerText = currentUser.isAdmin ? "∞" : Math.floor(currentUser.money);
+        const left = currentUser.isAdmin ? "∞" : Math.max(0, 10 - currentUser.todayUsedChances);
+        document.getElementById("remainChances").innerHTML = left;
+        
+        const adminBadge = document.getElementById("adminBadge");
+        if (currentUser.isAdmin) adminBadge.classList.remove("hidden");
+        else adminBadge.classList.add("hidden");
+        
+        const historyDiv = document.getElementById("historyLog");
+        if (!currentUser.history.length) historyDiv.innerHTML = "<p>⚡ 放手一搏，大起大落 ⚡</p>";
+        else historyDiv.innerHTML = currentUser.history.map(h => `<p>${h.msg}</p>`).join('');
+        
+        renderPurchaseHistory();
+        updateSignStatusUI();
+        
+        const banner = document.getElementById("bankruptBanner");
+        const isProtected = !currentUser.isAdmin && isBankruptProtected(currentUser);
+        if (isProtected && currentUser.bankruptUntil) {
+            banner.classList.remove("hidden");
+            updateCooldownDisplay();
+            if (countdownInterval === null) startCooldownTimer();
+        } else {
+            banner.classList.add("hidden");
+            if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+        }
+        
+        const historyPanel = document.getElementById("historyPanel");
+        const purchasePanel = document.getElementById("purchasePanel");
+        const tabRecord = document.getElementById("tabRecordBtn");
+        const tabPurchase = document.getElementById("tabPurchaseBtn");
+        if (currentTab === "history") {
+            historyPanel.classList.remove("hidden");
+            purchasePanel.classList.add("hidden");
+            tabRecord.classList.add("active");
+            tabPurchase.classList.remove("active");
+        } else {
+            historyPanel.classList.add("hidden");
+            purchasePanel.classList.remove("hidden");
+            tabRecord.classList.remove("active");
+            tabPurchase.classList.add("active");
+        }
+    }
+    
+    function updateCooldownDisplay() {
+        if (!currentUser || currentUser.isAdmin || !currentUser.bankruptUntil) return;
+        const remaining = currentUser.bankruptUntil - Date.now();
+        if (remaining <= 0) {
+            currentUser.bankruptUntil = null;
+            saveCurrentUser(currentUser);
+            refreshUI();
+            return;
+        }
+        const hours = Math.floor(remaining / (1000 * 60 * 60));
+        const minutes = Math.floor((remaining % (3600000)) / 60000);
+        document.getElementById("cooldownTimer").innerText = `${hours}小时${minutes}分钟`;
+    }
+    
+    function startCooldownTimer() {
+        if (countdownInterval) clearInterval(countdownInterval);
+        countdownInterval = setInterval(() => {
+            if (currentUser && !currentUser.isAdmin && isBankruptProtected(currentUser)) {
+                updateCooldownDisplay();
+                refreshUI(); 
+            } else {
+                if (currentUser && !currentUser.isAdmin && currentUser.bankruptUntil) {
+                    currentUser.bankruptUntil = null;
+                    saveCurrentUser(currentUser);
+                }
+                if (countdownInterval) clearInterval(countdownInterval);
+                countdownInterval = null;
+                refreshUI();
+            }
+        }, 1000);
+    }
+    
+    function showFloatingMsg(msg, isBigWin = false) {
+        const container = document.getElementById("mainPage");
+        if (!container) return;
+        const alertDiv = document.createElement("div");
+        alertDiv.className = "alert-msg";
+        if (isBigWin) alertDiv.classList.add("big-win");
+        alertDiv.innerText = msg;
+        container.insertBefore(alertDiv, container.firstChild);
+        setTimeout(() => alertDiv.remove(), 2200);
+    }
+    
+    function showShopFeedback(content, isMulti = false) {
+        const area = document.getElementById("shopFeedbackArea");
+        area.classList.remove("hidden");
+        if (isMulti && content.codes) {
+            const code1 = content.codes[0];
+            const code2 = content.codes[1];
+            area.innerHTML = `<div>🍣 ${content.display}</div>
+                              <div style="margin-top:8px; border-top:1px solid #ffaa3340; padding-top:6px;">
+                              🎫 兑换码1 (salt:4041): <strong style="word-break:break-all;">${code1}</strong><br>
+                              🎫 兑换码2 (salt:404out): <strong style="word-break:break-all;">${code2}</strong>
+                              </div>`;
+        } else if (!isMulti && content.code) {
+            area.innerHTML = `<div>🍋 ${content.display}</div><div style="margin-top:8px;">🎫 兑换码: <strong>${content.code}</strong></div>`;
+        }
+        setTimeout(() => { area.classList.add("hidden"); }, 12000);
+    }
+
+    function registerUser(username, regCode, password) {
+        if (!username || !password) return { success: false, msg: "用户名/密码不能为空" };
+        if (username === ADMIN_USERNAME) return { success: false, msg: "该用户名已被保留" };
+        const users = getUsers();
+        if (users[username]) return { success: false, msg: "用户名已存在" };
+        const newUser = new UserData(username, password, regCode || "visitor", false);
+        users[username] = newUser;
+        saveUsers(users);
+        return { success: true, msg: "注册成功" };
+    }
+    
+    function loginUser(username, password) {
+        const users = getUsers();
+        let u = users[username];
+        if (!u && username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+            ensureAdminAccount();
+            u = users[ADMIN_USERNAME];
+        }
+        if (!u) return { success: false, msg: "用户不存在" };
+        if (u.password !== password) return { success: false, msg: "密码错误" };
+        setSessionUser(username);
+        return { success: true };
+    }
+    
+    let authMode = "login";
+    function toggleAuth() {
+        const loginDiv = document.getElementById("loginForm");
+        const regDiv = document.getElementById("registerForm");
+        if (authMode === "login") { loginDiv.classList.remove("hidden"); regDiv.classList.add("hidden"); } 
+        else { loginDiv.classList.add("hidden"); regDiv.classList.remove("hidden"); }
+    }
+    
+    function loadMainAfterAuth() {
+        currentUser = loadCurrentUser();
+        if (currentUser) {
+            document.getElementById("authPage").classList.add("hidden");
+            document.getElementById("mainPage").classList.remove("hidden");
+            refreshUI();
+        } else { setSessionUser(null); alert("会话失效"); }
+    }
+    
+    function initEvent() {
+        ensureAdminAccount();
+        document.getElementById("showLoginBtn").onclick = () => { authMode = "login"; toggleAuth(); };
+        document.getElementById("showRegisterBtn").onclick = () => { authMode = "register"; toggleAuth(); };
+        document.getElementById("doLoginBtn").onclick = () => {
+            const un = document.getElementById("loginUsername").value.trim();
+            const pw = document.getElementById("loginPassword").value;
+            const res = loginUser(un, pw);
+            if (res.success) loadMainAfterAuth(); else alert(res.msg);
+        };
+        document.getElementById("doRegisterBtn").onclick = () => {
+            const un = document.getElementById("regUsername").value.trim();
+            const code = document.getElementById("regCode").value;
+            const pw = document.getElementById("regPassword").value;
+            const res = registerUser(un, code, pw);
+            if (res.success) {
+                alert(res.msg + "，请登录");
+                document.getElementById("loginUsername").value = un;
+                document.getElementById("loginPassword").value = pw;
+                authMode = "login"; toggleAuth();
+            } else alert(res.msg);
+        };
+        document.getElementById("logoutBtn").onclick = () => {
+            setSessionUser(null); currentUser = null;
+            if (countdownInterval) clearInterval(countdownInterval);
+            document.getElementById("mainPage").classList.add("hidden");
+            document.getElementById("authPage").classList.remove("hidden");
+        };
+        
+        // 签到按钮事件
+        document.getElementById("signBtn").onclick = () => {
+            if (!currentUser) return;
+            const res = performSign(currentUser);
+            if (res.success) {
+                currentUser = loadCurrentUser();
+                refreshUI();
+                showFloatingMsg(res.msg);
+            } else {
+                alert(res.msg);
+            }
+        };
+        
+        document.getElementById("tabRecordBtn").onclick = () => { currentTab = "history"; refreshUI(); };
+        document.getElementById("tabPurchaseBtn").onclick = () => { currentTab = "purchase"; refreshUI(); };
+        
+        const spinAction = () => {
+            if (!currentUser) return;
+            if (!currentUser.isAdmin && isBankruptProtected(currentUser)) { alert("莉皇庇护期内，无法抽奖"); refreshUI(); return; }
+            const betVal = parseFloat(document.getElementById("betAmount").value);
+            if (isNaN(betVal) || betVal <= 0) { alert("额度必须为正数"); return; }
+            const bet = Math.floor(betVal);
+            const result = performExtremeSpin(currentUser, bet);
+            if (!result.success) { alert(result.msg); refreshUI(); return; }
+            currentUser = loadCurrentUser();
+            if (currentUser) { refreshUI(); const isBig = result.delta > bet * 1.5; showFloatingMsg(result.msg, isBig); }
+            else location.reload();
+        };
+        document.getElementById("doSpinBtn").onclick = spinAction;
+        document.getElementById("wheelClick").onclick = spinAction;
+        
+        document.getElementById("applyBankruptBtn").onclick = () => {
+            if (!currentUser) return;
+            const res = applyBankrupt(currentUser);
+            if (res.success) { currentUser = loadCurrentUser(); refreshUI(); showFloatingMsg(res.msg); if (isBankruptProtected(currentUser)) startCooldownTimer(); } 
+            else alert(res.msg);
+        };
+        
+        document.getElementById("buyLemonTeaBtn").onclick = () => {
+            if (!currentUser) return;
+            const res = buyLemonTea(currentUser);
+            if (res.success) { 
+                currentUser = loadCurrentUser(); 
+                refreshUI(); 
+                showShopFeedback({ display: res.display, code: res.code }, false); 
+                showFloatingMsg("🍹 感谢款待YD，获得兑换码", false);
+            } else alert(res.message);
+        };
+        document.getElementById("buySushiBtn").onclick = () => {
+            if (!currentUser) return;
+            const res = buySushi(currentUser);
+            if (res.success) { 
+                currentUser = loadCurrentUser(); 
+                refreshUI(); 
+                showShopFeedback({ display: res.display, codes: res.codes }, true); 
+                showFloatingMsg("🍣 YD超开心！获得两个不同的神秘兑换码", false);
+            } else alert(res.message);
+        };
+    }
+    
+    function autoLogin() {
+        const sess = getSessionUser();
+        if (sess) { const users = getUsers(); if (users[sess]) { loadMainAfterAuth(); return true; } else setSessionUser(null); }
+        return false;
+    }
+    function bootstrap() { initEvent(); if (!autoLogin()) { document.getElementById("authPage").classList.remove("hidden"); document.getElementById("mainPage").classList.add("hidden"); authMode = "login"; toggleAuth(); } }
+    bootstrap();
+</script>
+</body>
+</html>
